@@ -23,6 +23,10 @@ public class Usuario {
         livrosEmprestados.remove(livro);
     }
 
+    public List<Livro> getLivrosEmprestados() {
+        return livrosEmprestados;
+    }
+
     public void listarEmprestimos() {
         if(livrosEmprestados.isEmpty()){
             System.out.println("Nenhum livro emprestado.");

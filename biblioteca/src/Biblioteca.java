@@ -95,4 +95,20 @@ public class Biblioteca {
         }
         return null;
     }
+
+    public void salvarDados(){
+        Repositorio.salvarLivros(livros);
+        Repositorio.salvarUsuarios(usuarios);
+        Repositorio.salvarEmprestimos(usuarios);
+    }
+
+    public void carregarDados(){
+        List<Livro> livrosCarregados = Repositorio.carregarLivros();
+        List<Usuario> usuariosCarregados = Repositorio.carregarUsuarios();
+        this.livros = livrosCarregados;
+        this.usuarios = usuariosCarregados;
+
+        Repositorio.carregarEmprestimos(usuarios, livros);
+        System.out.println("Dados carregados com sucesso.");
+    }
 }
